@@ -1,0 +1,25 @@
+version: '3.4'
+
+services:
+  athena-rdp:
+    image: athenaos/rdp
+    cap_add:
+      - cap_sys_admin
+      - ipc_lock
+      - net_admin
+    cgroup:
+      - host
+    devices:
+      - /dev/net/tun
+    ports:
+      - "127.0.0.1:23389:3389"
+      - "127.0.0.1:8022:22"
+    shm_size: '2gb'
+    sysctls:
+      - net.ipv6.conf.all.disable_ipv6=0
+    volumes:
+       - /sys/fs/cgroup:/sys/fs/cgroup
+    tmpfs:
+      - /run
+      - /tmp
+    restart: unless-stopped
